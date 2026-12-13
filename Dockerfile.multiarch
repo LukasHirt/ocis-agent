@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.27.3-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 AS source
+FROM docker.io/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS source
 
 ARG GIT_REF="main"
 # Optional exact commit to build. CI passes the commit the verified release tag
@@ -16,7 +16,7 @@ RUN apk add --no-cache git && \
     fi
 
 
-FROM docker.io/golang:1.27.3-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 AS build
+FROM docker.io/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 
 ARG TARGETARCH
 
@@ -28,7 +28,7 @@ RUN go mod download && \
       go build -trimpath -ldflags="-s -w" -o /out/ocis-agent ./cmd/ocis-agent
 
 
-FROM docker.io/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM docker.io/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ARG VERSION=""
 ARG REVISION=""
